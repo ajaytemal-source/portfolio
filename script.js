@@ -8,6 +8,9 @@ const leftGutter = document.querySelector("#ascii-left");
 const rightGutter = document.querySelector("#ascii-right");
 const gutters = [leftGutter, rightGutter];
 const page = document.querySelector("#page");
+const toggle = document.querySelector("#ascii-toggle");
+
+let running = true;
 
 function makeLine(row, cols) {
   return {
@@ -15,7 +18,9 @@ function makeLine(row, cols) {
     col: Math.random() * cols,
     speed: (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.55),
     length: 3 + Math.floor(Math.random() * 5),
-    glyph: Math.random() < 0.3 ? "~" : "-"
+    glyph: Math.random() < 0.3 ? "~" : "-",
+    wraps: running,
+    gone: !running
   };
 }
 
@@ -74,8 +79,47 @@ function wrap(value, max) {
   return ((value % max) + max) % max;
 }
 
+// The edge a line comes in from, based on which way it moves.
+function entryCol(line, cols) {
+  return line.speed > 0 ? -line.length : cols;
+}
+
+function hasLeft(line, cols) {
+  return line.speed > 0 ? line.col >= cols : line.col + line.length <= 0;
+}
+
+function isInside(line, cols) {
+  return line.col >= 0 && line.col + line.length <= cols;
+}
+
+// A wrapped line can be drawn partly on both sides; keep only the part heading off.
+function stopWrapping(line, cols) {
+  if (line.speed < 0 && line.col + line.length > cols) {
+    line.col -= cols;
+  }
+  line.wraps = false;
+}
+
 function advance(line, cols, steps) {
-  line.col = wrap(line.col + line.speed * steps, cols);
+  if (line.gone) {
+    if (!running) {
+      return;
+    }
+    line.gone = false;
+    line.col = entryCol(line, cols);
+  }
+
+  if (line.wraps) {
+    line.col = wrap(line.col + line.speed * steps, cols);
+    return;
+  }
+
+  line.col += line.speed * steps;
+  if (hasLeft(line, cols)) {
+    line.gone = true;
+  } else if (running && isInside(line, cols)) {
+    line.wraps = true;
+  }
 }
 
 function paint(field) {
@@ -83,9 +127,18 @@ function paint(field) {
 
   field.lines.forEach((line) => {
     advance(line, field.cols, 1);
+    if (line.gone) {
+      return;
+    }
+
     const start = Math.floor(line.col);
     for (let i = 0; i < line.length; i += 1) {
-      const col = wrap(start + i, field.cols);
+      let col = start + i;
+      if (line.wraps) {
+        col = wrap(col, field.cols);
+      } else if (col < 0 || col >= field.cols) {
+        continue;
+      }
       if (grid[line.row][col] === " ") {
         grid[line.row][col] = line.glyph;
       }
@@ -125,6 +178,26 @@ function start(saved = null) {
   }, TICK_MS);
 }
 
+function setRunning(value) {
+  running = value;
+  if (!running) {
+    fields.forEach((field) => {
+      field.lines.forEach((line) => {
+        if (line.wraps) {
+          stopWrapping(line, field.cols);
+        }
+      });
+    });
+  }
+  if (toggle) {
+    toggle.textContent = running ? "stop animation" : "start animation";
+  }
+}
+
+if (toggle) {
+  toggle.addEventListener("click", () => setRunning(!running));
+}
+
 // Storage can be unavailable (private windows, some browsers on file://); the animation then just starts fresh.
 function saveFields() {
   if (fields.length === 0) {
@@ -133,6 +206,7 @@ function saveFields() {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
       time: Date.now(),
+      running,
       fields: fields.map(({ rows, cols, lines }) => ({ rows, cols, lines }))
     }));
   } catch {
@@ -146,6 +220,7 @@ function loadSaved() {
     if (!saved || !Array.isArray(saved.fields)) {
       return null;
     }
+    setRunning(saved.running !== false);
     const steps = Math.floor((Date.now() - saved.time) / TICK_MS);
     saved.fields.forEach((field) => {
       field.lines.forEach((line) => advance(line, field.cols, steps));
@@ -186,6 +261,10 @@ function leadsToAnotherPage(anchor, event) {
 }
 
 document.addEventListener("click", (event) => {
+  if (event.target.closest("button")) {
+    return;
+  }
+
   const anchor = event.target.closest("a[href]");
 
   if (!anchor) {

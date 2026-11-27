@@ -43,8 +43,24 @@ body {
   right: 0;
 }
 
+.ascii-toggle {
+  position: fixed;
+  left: calc((100% - min(600px, 85%)) / 2);
+  bottom: 24px;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
-  .ascii-gutter {
+  .ascii-gutter,
+  .ascii-toggle {
     display: none;
   }
 }
