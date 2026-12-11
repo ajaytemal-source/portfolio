@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Private Citizens",
+    "description": "You'll never read a book with a larger lexicon than this.",
+    "url": "",
+    "tag": "novel"
+  },
+  {
+    "title": "AI Engineering",
+    "description": "Both great at generalizing concepts for those with no ML background, whilst also going deep into how LLMs shape the future of engineering.",
+    "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166304/",
+    "tag": "book"
+  },
+  {
+    "title": "No Longer Human",
+    "description": "Dazai's insight into his ego and place within society could've only been achieved through his extrodinarily jarring POV.",
+    "url": "https://en.wikipedia.org/wiki/No_Longer_Human",
+    "tag": "novel"
+  },
+  {
+    "title": "Prisoners",
+    "description": "An incredible attention to detail that can only be fully realized on the 5th rewatch.",
+    "url": "https://en.wikipedia.org/wiki/Prisoners_(2013_film)",
+    "tag": "movie"
+  },
+  {
+    "title": "Oregairu",
+    "description": "If you can handle some light cringe, Oregairu is an incredible commentary on social superficiality, group dynamics, and the selfishness of self-sacrifice.",
+    "url": "https://en.wikipedia.org/wiki/My_Teen_Romantic_Comedy_SNAFU",
+    "tag": "show"
+  },
+  {
+    "title": "Milwaukee",
+    "description": "One of the most slept on cities in the US.",
+    "url": "https://en.wikipedia.org/wiki/Milwaukee",
+    "tag": "place"
+  }
+]

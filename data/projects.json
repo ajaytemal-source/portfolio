@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "those-who-walk-away",
+    "title": "Those Who Walk Away",
+    "description": "A long-term passion project.",
+    "date": "November 2025",
+    "tag": "game",
+    "body": [
+      "Those Who Walk Away is a narrative-driven desktop simulation that casts you at the forefront of a technological revolution... as an intern—wait, no, an unpaid \"mentoree\"—at the cutting-edge Etherean Enterprises.",
+      "Game Description:",
+      "---",
+      "Congratulations!",
+      "Following up from our brief interview, the Etherean Enterprises team and I would like to officially extend an offer for the AI Learning Development Mentorship to you!",
+      "As we are putting the finishing touches on our revolutionary AI model, IRYS, you'll be among the first to engage with it directly! You'll be supported by two knowledgeable mentors who will guide you through each step of the experience.",
+      "Should you choose to accept this offer, an Etherean Enterprises laptop will be issued to you for use throughout the duration of the mentorship. Logging into our servers will act as your legal consent to our working conditions and standards of conduct. Please note that a signed NDA is also required.",
+      "Our team (including IRYS!) look forward to meeting you and seeing the impact of your contributions. And remember, at Etherean, we look forward to truly augmenting the human condition through its own devices.",
+      "Welcome,",
+      "Aisha Celia,",
+      "AI Learning Development Lead @ Project IRYS | Etherean Enterprises",
+      "---"
+    ],
+    "link": "https://ajaytemal.itch.io/those-who-walk-away",
+    "linkLabel": "Check it out"
+  },
+  {
+    "slug": "resonate",
+    "title": "Resonate",
+    "description": "A hackathon entry.",
+    "date": "October 2025",
+    "tag": "web app",
+    "quote": "The limits of my language mean the limits of my world.",
+    "attribution": "Ludwig Wittgenstein",
+    "body": [
+      "Language is nuanced. The way we speak, listen, and interpret can vary so much from person to person. Due to this, there tends to be this invisible barrier between what we intend on communicating and what others perceive. When we miss conversational cues, get tunnel vision, misinterpret tone and intent, this harms our ability to collaborate and weakens our mutual understanding. Despite the unique perspectives and expertise we bring to each interaction, our voices can be the very thing that stops them from being fully realized. And if you’ve ever tried to stay be aware of how you’re speaking on top of listening and responding, you likely know how distracting and draining that can be.",
+      "I’ve often struggled with speech myself, especially under pressure, and I know I’m not alone. Many people hold back from communicating, not because they have nothing to say, but because they fear they won’t be understood.",
+      "The goal of Resonate is to support those who struggle, helping them express what they want to communicate. As I continue developing Resonate, that goal will always guide my work.",
+      "Resonate is an AI-powered real-time speech coach designed to help people communicate more effectively — offering gentle, adaptive feedback based on tone, pacing, and confidence. Users can select their intended tone, conversation setting, and audience, which are then used to provide tailored, real-time feedback.",
+      "This project won first place at Hiya’s AI Voice Innovation Challenge at NYU."
+    ],
+    "link": "https://github.com/ajaytemal-source/Resonate",
+    "linkLabel": "Check it out"
+  }
+]
